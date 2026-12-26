@@ -1,6 +1,6 @@
 // Shared side nav so every page stays in sync. Edit links here.
 const NAV = [
-  // label (shown in caps with a ! before the closing bracket) and page
+  // label (shown in caps inside [ ]) and page
   { label: "projects", href: "projects.html" },
   { label: "tangents", href: "tangents.html" },
   { label: "tidbits", href: "tidbits.html" },
@@ -41,7 +41,7 @@ const SOCIALS = [
     nav.className = "side-nav";
     nav.innerHTML =
       NAV.map(
-        (l) => `<div class="nav-item">[<a class="obi-link" href="${l.href}">${l.label}!</a>]</div>`
+        (l) => `<div class="nav-item">[<a class="obi-link" href="${l.href}">${l.label}</a>]</div>`
       ).join("") +
       `<div class="socials">${SOCIALS.map(
         (s) => `<a href="${s.href}" target="_blank" rel="noopener noreferrer" aria-label="${s.label}">${s.svg}</a>`
