@@ -27,7 +27,7 @@
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--bg);
@@ -128,29 +128,24 @@ ul.beliefs ul { list-style: circle; margin: 0 0 .25rem 1.25rem; padding: 0; }
 ul.plain { margin: .75rem 0 0 1.25rem; padding-left: .75rem; list-style: disc; font-size: 1.125rem; }
 
 /* ---------- photo ---------- */
-.photo { margin: 1.25rem 0 3rem; }
-.photo img, .photo .placeholder { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; border-radius: 3px; }
-.photo .placeholder {
-  border: 1px dashed var(--faint);
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  font-size: .95rem;
+/* Phones / narrow screens: whole photo, spanning the screen with a small gap each side */
+.photo {
+  width: calc(100vw - 24px);
+  margin: 1.25rem 0 3rem calc(50% - 50vw + 12px);
 }
+.photo img { width: 100%; height: auto; border-radius: 3px; }
 .photo figcaption { text-align: center; font-size: .875rem; margin-top: .5rem; color: var(--muted); }
 
-/* Computers: photo sits in the top-left corner, text column to its right */
+/* Computers: bigger photo in the top-left corner, text column just to its right */
 @media (min-width: 1081px) {
-  .page { padding: 0 200px 0 330px; }
+  .page { align-items: flex-start; padding: 0 200px 0 calc(3rem + 340px + 3rem); }
   .photo {
     position: absolute;
     top: 6rem;
     left: 3rem;
-    width: 240px;
+    width: 340px;
     margin: 0;
   }
-  .photo img, .photo .placeholder { aspect-ratio: 3 / 4; }
-  .photo .placeholder { padding: 1rem; text-align: center; }
   .photo figcaption { font-size: 1.1rem; color: var(--fg); margin-top: 1rem; }
 }
 
