@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Daily Due · Philo Katzman</title>
+  <meta name="description" content="Plan big goals on your phone, focus on today's steps on paper">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="daily-due.css">
+</head>
+<body class="dd">
+<div class="page">
+  <nav data-nav></nav>
+
+  <main>
+    <svg class="long-arrow" data-long-arrow aria-hidden="true"><path class="la-line"/><path class="la-head"/></svg>
+    <span class="long-note" data-long-note aria-hidden="true">Try the demo!</span>
+    <h1>The Daily Due</h1>
+    <h2 class="lede">Goals tracked digitally. Today's steps on paper.</h2>
+
+    <section class="words wide motivation">
+      <h3>motivation</h3>
+<p>There's something about crossing a task off a sticky note that turns it from stressful to forgettable. That's how I kept track of homework in high school, and it worked great. But sticky notes stop working when a goal takes weeks and each step builds on the last.</p>
+<p>I've tried moving my bigger goals into journals and notebooks, but was never able to fully commit. I missed having everything on my phone, backed up, and easy to look back on. Also most of my life is digital now (sadly), so it feels odd to leave my goal planning out of it.</p>
+      <p>But my phone is also where my focus goes to die. I open it to check one task and end up somewhere else or I see every goal and try to do all of them at once, inevitably doing none of them (at least well).</p>
+      <p>The Daily Due is my attempt at getting the best of both analog and digital tracking: my goals live on my phone, but each day I get a short paper receipt with just the next step for each.</p>
+    </section>
+
+    <section class="stage" aria-label="Interactive demo of the app and its printer">
+      <div class="phone-side">
+        <div class="phone">
+          <div class="screen">
+            <div class="slip" data-slip hidden></div>
+            <div class="status" aria-hidden="true"><span data-clock>9:41</span><i></i></div>
+            <div class="view" data-view></div>
+            <button class="fab" data-fab type="button" aria-label="Log a Due">+</button>
+            <form class="sheet" data-sheet hidden>
+              <div class="sheet-bar">
+                <button type="button" data-close aria-label="Close">&times;</button>
+                <strong>Log a Due</strong>
+                <button type="submit" data-add disabled>Add</button>
+              </div>
+              <span class="sheet-label">Goal</span>
+              <div class="chips" data-goal-chips></div>
+              <label class="sr-only" for="due-text">What will you do?</label>
+              <input id="due-text" type="text" maxlength="34" placeholder="What will you do?" autocomplete="off">
+            </form>
+            <div class="tabs" role="group" aria-label="App pages">
+              <button type="button" data-tab="goals"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Goals</button>
+              <button type="button" data-tab="receipt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Receipt</button>
+              <button type="button" data-tab="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Calendar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="printer-side">
+        <div class="demo-callout" aria-hidden="true"><svg class="demo-arrow" viewBox="0 0 40 130" preserveAspectRatio="none"><path d="M8 4 C18 34 20 76 14 122"/><path d="M7 111 L14 123 L21 112"/></svg><span class="demo-note">Try the demo!</span></div>
+        <ul class="how-to" aria-label="How to use the demo">
+          <li>press and hold a Due to cross it off</li>
+          <li>tap + to add your own</li>
+          <li>tap <em>print now</em> on the app</li>
+        </ul>
+        <div class="paper-window" data-window></div>
+        <div class="printer" data-printer>
+          <div class="slot"></div>
+          <div class="face"><span class="led"></span><span class="plate">80mm of accountability</span><span class="vents"></span></div>
+        </div>
+        <button class="tear" data-tear type="button" disabled>tear it off</button>
+      </div>
+      <p class="sr-only" role="status" data-live></p>
+    </section>
+
+
+    <div class="due-row">
+      <section class="words due-text">
+        <h3>what's a Due?</h3>
+        <p>A goal is the big thing. A Due is one small step toward it. Want to run a marathon by the end of the year? A 5K could be one Due along the way. A Due is a lot like a task in any other digital calendar except the receipt only shows the ones for today. The rest of the goal, including its associated Dues, stay out of sight so you can focus on the step directly in front of you.</p>
+      </section>
+      <div class="spike-scroll" data-spike-scroll>
+        <div class="spike-stage">
+          <div class="spike" data-spike aria-label="A receipt spike stacked with old receipts" role="img">
+            <div class="needle"></div>
+            <div class="needle needle-front" data-needle-front></div>
+            <div class="spike-base"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script src="nav.js"></script>
+<script src="daily-due.js"></script>
+</body>
+</html>

@@ -111,6 +111,10 @@ main {
   .side-nav { font-size: 13px; gap: .2rem .6rem; }
 }
 
+.home-link { display: inline-flex; vertical-align: -0.12em; color: inherit; }
+.home-icon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: color .15s; }
+.home-link:hover { color: var(--accent); }
+
 /* ---------- type ---------- */
 h1 { font-size: 3rem; line-height: 1.1; font-weight: 400; margin: 3rem 0 2.5rem; }
 h2.lede { font-size: 22px; font-weight: 400; margin: 0 0 1.75rem; }
@@ -147,9 +151,19 @@ ul.plain { margin: .75rem 0 0 1.25rem; padding-left: .75rem; list-style: disc; f
     margin: 0;
   }
   .photo figcaption { font-size: 1.1rem; color: var(--fg); margin-top: 1rem; }
+  /* pages without the big photo use the space on the left */
+  .no-photo .page { padding-left: 3rem; }
 }
 
 /* ---------- projects ---------- */
+.project-card { display: block; width: fit-content; max-width: 100%; margin-top: 1rem; color: inherit; text-decoration: none; }
+.project-card .pc-row { display: flex; align-items: flex-end; gap: 1.25rem; }
+.project-card .printer-art { display: block; flex: none; width: 220px; max-width: 48vw; height: auto; overflow: visible; }
+.project-card h3 { margin: 0; line-height: 1.1; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.project-card:hover, .project-card:hover h3 { color: inherit; }
+.project-card h3::before { content: "/ "; color: var(--muted); }
+.project-card .sub { margin: .6rem 0 0; }
+
 .project h3::before { content: "/ "; color: var(--muted); }
 .project { scroll-margin-top: 2rem; }
 
