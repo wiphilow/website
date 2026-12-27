@@ -5,10 +5,8 @@ const NAV = [
   // label (shown in caps inside [ ]) and page
   { label: "projects", href: "projects.html" },
   { label: "tangents", href: "tangents.html" },
-  { label: "tidbits", href: "tidbits.html" },
-  { label: "buildings", href: "buildings.html" },
   { label: "good stuff", href: "good-stuff.html" },
-  { label: "say hi", href: "#say-hi", popup: true }, // opens a small pop-up instead of a page
+  { label: "say hi", href: "#say-hi", popup: true }, // reveals the email address right under the link
 ];
 
 // While pages are being built, every link to a page on this site (nav and
@@ -45,7 +43,8 @@ const SOCIALS = [
     nav.innerHTML =
       `<div class="nav-item">[<a class="home-link" href="${ROOT}index.html" aria-label="Home">${HOME}</a>]</div>` +
       NAV.map(
-        (l) => `<div class="nav-item">[<a class="obi-link" href="${l.popup ? l.href : ROOT + l.href}"${l.popup ? ' data-say-hi aria-haspopup="dialog"' : ""}>${l.label}</a>]</div>`
+        (l) => `<div class="nav-item">[<a class="obi-link" href="${l.popup ? l.href : ROOT + l.href}"${l.popup ? ' data-say-hi aria-controls="say-hi-reveal"' : ""}>${l.label}</a>]</div>` +
+          (l.popup ? '<div class="say-hi" id="say-hi-reveal" inert><div><p>Reach out at <span class="say-hi-addr">[firstname].h.katzman<wbr>@gmail.com</span></p></div></div>' : "")
       ).join("") +
       `<div class="socials">${SOCIALS.map(
         (s) => `<a href="${s.href}" target="_blank" rel="noopener noreferrer" aria-label="${s.label}">${s.svg}</a>`
@@ -55,38 +54,19 @@ const SOCIALS = [
     if (h1) h1.after(nav);
   }
 
-  // Say hi: a small pop-up over the current page
-  let hi = null;
-  function openHi(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    if (!hi) {
-      hi = document.createElement("dialog");
-      hi.className = "say-hi";
-      hi.setAttribute("aria-labelledby", "say-hi-title");
-      hi.innerHTML =
-        '<button class="say-hi-close" type="button" aria-label="Close">&times;</button>' +
-        '<p id="say-hi-title" tabindex="-1" autofocus>Reach out at [myfirstname].h.katzman@gmail.com</p>';
-      document.body.append(hi);
-      hi.querySelector(".say-hi-close").onclick = () => hi.close();
-      // no backdrop: the page stays as it is; click anywhere else or press Esc to close
-      document.addEventListener("click", (ev) => { if (hi.open && !hi.contains(ev.target)) hi.close(); });
-      document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && hi.open) hi.close(); });
-    }
-    if (hi.open) { hi.close(); return; }
-    // sit just under the say hi link, lined up with the right-hand side
-    const link = document.querySelector("[data-say-hi]");
-    const r = link.getBoundingClientRect();
-    hi.style.top = r.bottom + window.scrollY + 10 + "px";
-    const vw = document.documentElement.clientWidth;
-    hi.style.left = "auto";
-    hi.style.right = Math.max(16, vw - r.right - 4) + "px";
-    hi.show();
-    // on narrow screens, keep it on screen instead of running off the left edge
-    if (hi.getBoundingClientRect().left < 16) { hi.style.left = "16px"; hi.style.right = "16px"; }
+  // Say hi: the address slides open in the nav right under the link, nudging what's below it down
+  const hiLink = document.querySelector("[data-say-hi]"), hi = document.getElementById("say-hi-reveal");
+  function setHi(open) {
+    hi.classList.toggle("is-open", open);
+    hi.inert = !open;
+    hiLink.classList.toggle("is-active", open);
+    hiLink.setAttribute("aria-expanded", String(open));
   }
-  document.querySelectorAll("[data-say-hi]").forEach((a) => a.addEventListener("click", openHi));
-  if (location.hash === "#say-hi") openHi(new Event("x"));
+  if (hiLink && hi) {
+    setHi(location.hash === "#say-hi");
+    hiLink.addEventListener("click", (e) => { e.preventDefault(); setHi(!hi.classList.contains("is-open")); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && hi.classList.contains("is-open")) { setHi(false); hiLink.focus(); } });
+  }
 
   if (UNDER_CONSTRUCTION) {
     document.querySelectorAll('a[href$=".html"]').forEach((a) => {
