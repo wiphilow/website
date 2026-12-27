@@ -1,4 +1,6 @@
 // Shared side nav so every page stays in sync. Edit links here.
+// Paths are from the site root; ROOT (worked out from where this script lives, in assets/) makes them work from pages in subfolders too.
+const ROOT = new URL("..", document.currentScript.src).href;
 const NAV = [
   // label (shown in caps inside [ ]) and page
   { label: "projects", href: "projects.html" },
@@ -13,7 +15,7 @@ const NAV = [
 // in-text links) goes to under-construction.html instead. Set to false when
 // the real pages are ready, or list finished pages in READY to let them through.
 const UNDER_CONSTRUCTION = true;
-const READY = ["index.html", "projects.html", "daily-due.html", "tangents.html", "tangent-pnns.html", "senior-design-elective.html"];
+const READY = ["index.html", "projects.html", "projects/daily-due/index.html", "projects/senior-design-elective/index.html", "tangents.html", "tangents/pnns/index.html"];
 
 const SOCIALS = [
   {
@@ -41,9 +43,9 @@ const SOCIALS = [
     nav.className = "side-nav";
     const HOME = '<svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>';
     nav.innerHTML =
-      `<div class="nav-item">[<a class="home-link" href="index.html" aria-label="Home">${HOME}</a>]</div>` +
+      `<div class="nav-item">[<a class="home-link" href="${ROOT}index.html" aria-label="Home">${HOME}</a>]</div>` +
       NAV.map(
-        (l) => `<div class="nav-item">[<a class="obi-link" href="${l.href}"${l.popup ? ' data-say-hi aria-haspopup="dialog"' : ""}>${l.label}</a>]</div>`
+        (l) => `<div class="nav-item">[<a class="obi-link" href="${l.popup ? l.href : ROOT + l.href}"${l.popup ? ' data-say-hi aria-haspopup="dialog"' : ""}>${l.label}</a>]</div>`
       ).join("") +
       `<div class="socials">${SOCIALS.map(
         (s) => `<a href="${s.href}" target="_blank" rel="noopener noreferrer" aria-label="${s.label}">${s.svg}</a>`
@@ -88,9 +90,10 @@ const SOCIALS = [
 
   if (UNDER_CONSTRUCTION) {
     document.querySelectorAll('a[href$=".html"]').forEach((a) => {
-      const page = a.getAttribute("href");
-      if (READY.includes(page) || page.startsWith("http")) return;
-      a.href = "under-construction.html";
+      if (!a.href.startsWith(ROOT)) return;           // links off this site
+      const page = a.href.slice(ROOT.length);          // e.g. "projects/daily-due/index.html"
+      if (READY.includes(page)) return;
+      a.href = ROOT + "under-construction.html";
     });
   }
 
