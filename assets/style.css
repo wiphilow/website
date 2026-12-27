@@ -242,3 +242,38 @@ ul.plain { margin: .75rem 0 0 1.25rem; padding-left: .75rem; list-style: disc; f
   .say-hi.is-open p { margin: .15rem 0 .1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .say-hi { transition: none; } }
+
+/* ---------- good stuff ---------- */
+.good-stuff .gs-intro { max-width: 40rem; margin: 0; }
+.good-stuff section { margin-top: 3.75rem; }
+.gs-head { font-size: 1.25rem; font-weight: 700; margin: 0 0 1rem; }
+.gs-head span { margin-left: .5rem; font-size: .88rem; font-weight: 400; color: var(--muted); }
+.good-stuff ul, .good-stuff ol { margin: 0; padding: 0; list-style: none; }
+
+/* music */
+.songs[hidden] { display: none; }
+.songs { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .35rem 2rem; }
+.songs a { display: flex; align-items: center; gap: .8rem; padding: .3rem 0; color: inherit; text-decoration: none; }
+.songs img { width: 44px; height: 44px; flex: none; border-radius: 3px; object-fit: cover; }
+.songs span { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.songs b { font-weight: 500; transition: color .15s; }
+.songs i { font-style: normal; font-size: .9rem; color: var(--muted); }
+.songs a:hover b { color: var(--accent); }
+.gs-more { margin: .9rem 0 0; font-size: .95rem; }
+.gs-more a { color: var(--muted); text-underline-offset: 3px; }
+.gs-more a:hover { color: var(--accent); }
+
+/* shows */
+.shows { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr)); gap: 1.1rem .9rem; }
+.shows img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; background: var(--faint); }
+.shows span { display: block; margin-top: .35rem; font-size: .9rem; line-height: 1.25; }
+
+/* eats */
+.eats { columns: 2 15rem; column-gap: 2.5rem; }
+.eats li { break-inside: avoid; padding: .18rem 0; }
+.eats span { margin-left: .4rem; font-size: .88rem; color: var(--muted); }
+
+.gs-toggle { display: flex; align-items: baseline; gap: .45rem; margin: -.35rem 0 .8rem; font-size: .95rem; color: var(--muted); }
+.gs-toggle button { border: 0; background: none; padding: 0; font: inherit; color: var(--muted); cursor: pointer; text-underline-offset: 3px; transition: color .15s; }
+.gs-toggle button:hover { color: var(--accent); }
+.gs-toggle button[aria-selected="true"] { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; }

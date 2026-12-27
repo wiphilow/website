@@ -4,20 +4,125 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Good Stuff · Philo Katzman</title>
-  <meta name="description" content="Good Stuff">
+  <meta name="description" content="Music, shows and food I like">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="no-photo">
 <div class="page">
   <nav data-nav></nav>
 
-  <main>
+  <main class="good-stuff">
     <h1>Good Stuff</h1>
+
+    <!-- ---------- music ---------- -->
+    <section>
+      <h2 class="gs-head">Music</h2>
+      <div class="gs-toggle" role="tablist" aria-label="Music">
+        <button type="button" role="tab" id="tab-songs" aria-controls="panel-songs" aria-selected="true">songs</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" role="tab" id="tab-albums" aria-controls="panel-albums" aria-selected="false" tabindex="-1">albums</button>
+      </div>
+      <ul class="songs" id="panel-songs" role="tabpanel" aria-labelledby="tab-songs">
+        <li><a href="https://open.spotify.com/track/6pnwfWyaWjQiHCKTiZLItr" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/shineonyoucrazydiamond.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Shine On You Crazy Diamond (Pts. 1&ndash;5)</b><i>Pink Floyd</i></span></a></li>
+        <li><a href="https://open.spotify.com/track/1CA0a2dcfsJfiUEH6qVomI" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/pacificcoasthighwayinthemovies.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Pacific Coast Highway in the Movies</b><i>AWOLNATION, Weezer</i></span></a></li>
+        <li><a href="https://open.spotify.com/track/2xsfwyT49o2OCoPieXMxQC" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/beyond-1.jpg" alt="" width="44" height="44" loading="lazy"><span><b lang="zh-Hant">光輝歲月</b><i>Beyond</i></span></a></li>
+        <li><a href="https://open.spotify.com/track/5zwz05jkQVT68CjUpPwFZe" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/nystateofmind.jpg" alt="" width="44" height="44" loading="lazy"><span><b>N.Y. State of Mind</b><i>Nas</i></span></a></li>
+        <li><a href="https://open.spotify.com/track/4eoRzZzyJ229aP2amYCbmn" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/farfowls.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Far Fowls</b><i>Nujabes</i></span></a></li>
+        <li><a href="https://open.spotify.com/track/3Ih66KRL5Lb9wfeTYfbzQ8" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/everybodylovesyounow.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Everybody Loves You Now</b><i>Billy Joel</i></span></a></li>
+        <li><a href="https://open.spotify.com/track/1rydhdFtKe2CRkiaVb7aGF" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/blackseminole.jpg" alt="" width="44" height="44" loading="lazy"><span><b>the BLACK seminole.</b><i>Lil Yachty</i></span></a></li>
+        <li><a href="https://open.spotify.com/track/4xcI5XSTMORV8sw1ExP3OA" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/djohariah.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Djohariah</b><i>Sufjan Stevens</i></span></a></li>
+        <li><a href="https://open.spotify.com/track/29USgREdEXy48zHm3OnhAZ" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/japan.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Japan</b><i>Fontaines D.C.</i></span></a></li>
+        <li><a href="https://open.spotify.com/track/70ezCCwti8PBRFX0Z7FztA" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/light-up-the-sky.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Light Up the Sky</b><i>Bibio</i></span></a></li>
+        <li><a href="https://open.spotify.com/track/1NiAMp0CzUdG6e97VYRB1a" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/in-the-aeroplane-over-the-sea.jpg" alt="" width="44" height="44" loading="lazy"><span><b>In the Aeroplane Over the Sea</b><i>Neutral Milk Hotel</i></span></a></li>
+        <li><a href="https://open.spotify.com/track/4iVpZVKaPUnMhEagBOIIuI" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/tudo-que-voce-podia-ser.jpg" alt="" width="44" height="44" loading="lazy"><span><b lang="pt">Tudo Que Você Podia Ser</b><i>Quarteto em Cy</i></span></a></li>
+        <li><a href="https://open.spotify.com/track/7r6PigmGzlB3YPB7wvBBbi" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/no-church-in-the-wild.jpg" alt="" width="44" height="44" loading="lazy"><span><b>No Church in the Wild</b><i>JAY-Z, Kanye West</i></span></a></li>
+        <li><a href="https://open.spotify.com/track/5Q8kYp1ExsusPQPprf1UDz" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/look-over-your-shoulder.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Look Over Your Shoulder</b><i>Busta Rhymes, Kendrick Lamar</i></span></a></li>
+        <li><a href="https://open.spotify.com/track/7notpYpZl7wQAXkH1UUhsv" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/lihue.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Lihue</b><i>Nohelani Cypriano</i></span></a></li>
+        <li><a href="https://open.spotify.com/album/5kY5Mz0FKEwB99A5lZ1dMQ" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/where-roses-bloom.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Where Roses Bloom (Voice Memo)</b><i>Teesa</i></span></a></li>
+        <li><a href="https://open.spotify.com/track/2ej1A2Ze6P2EOW7KfIosZR" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/feather.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Feather</b><i>Nujabes, Cise Starr &amp; Akin</i></span></a></li>
+        <li><a href="https://open.spotify.com/track/0lO1JSKQt3CefZHhWr10Ai" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/sincerely-yours-the-dac.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Sincerely Yours, The D.A.C.</b><i>Dirty Art Club</i></span></a></li>
+      </ul>
+      <!-- albums: same row format as songs — cover, album title, artist -->
+      <ul class="songs" id="panel-albums" role="tabpanel" aria-labelledby="tab-albums" hidden>
+        <li><a href="https://open.spotify.com/album/18Scpsg5OV1iYNtSaCsjwz" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/albums/telefone.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Telefone</b><i>Noname</i></span></a></li>
+        <li><a href="https://open.spotify.com/album/5c3jWgs4SyWQPyqjKhgXrR" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/albums/love-trip.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Love Trip</b><i>Takako Mamiya</i></span></a></li>
+        <li><a href="https://open.spotify.com/album/6Per97deaWqrJlKQNX8RGK" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/albums/lets-start-here.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Let&rsquo;s Start Here.</b><i>Lil Yachty</i></span></a></li>
+        <li><a href="https://open.spotify.com/album/1cN1GECqXrHlPhLX7LGg3e" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/albums/luv-sic-hexalogy.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Luv(sic) Hexalogy</b><i>Nujabes</i></span></a></li>
+        <li><a href="https://open.spotify.com/album/20r762YmB5HeofjMCiPMLv" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/albums/mbdtf.jpg" alt="" width="44" height="44" loading="lazy"><span><b>My Beautiful Dark Twisted Fantasy</b><i>Kanye West</i></span></a></li>
+        <li><a href="https://open.spotify.com/album/1vZehEtOBP4SM6GqJvrp20" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/albums/metaphorical-music.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Metaphorical Music</b><i>Nujabes</i></span></a></li>
+        <li><a href="https://open.spotify.com/album/3arNdjotCvtiiLFfjKngMc" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/albums/at-long-last-asap.jpg" alt="" width="44" height="44" loading="lazy"><span><b>AT.LONG.LAST.A$AP</b><i>A$AP Rocky</i></span></a></li>
+        <li><a href="https://open.spotify.com/album/51AxfjN2gEt5qeJqPY5w0e" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/albums/teen-dream.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Teen Dream</b><i>Beach House</i></span></a></li>
+        <li><a href="https://open.spotify.com/album/4LH4d3cOWNNsVw41Gqt2kv" target="_blank" rel="noopener noreferrer"><img src="images/good-stuff/music/albums/dark-side-of-the-moon.jpg" alt="" width="44" height="44" loading="lazy"><span><b>The Dark Side of the Moon</b><i>Pink Floyd</i></span></a></li>
+      </ul>
+      <p class="gs-more"><a href="https://open.spotify.com/playlist/19ya815QdyNgvW85ck0unR" target="_blank" rel="noopener noreferrer">the full playlist &rarr;</a></p>
+    </section>
+
+    <!-- ---------- shows ---------- -->
+    <section>
+      <h2 class="gs-head">Shows</h2>
+      <ul class="shows">
+        <li><img src="images/good-stuff/shows/thegoodplace.jpg" alt="" loading="lazy"><span>The Good Place</span></li>
+        <li><img src="images/good-stuff/shows/aliceinborderland.jpg" alt="" loading="lazy"><span>Alice in Borderland</span></li>
+        <li><img src="images/good-stuff/shows/patriotact.jpg" alt="" loading="lazy"><span>Patriot Act</span></li>
+        <li><img src="images/good-stuff/shows/community.jpg" alt="" loading="lazy"><span>Community</span></li>
+        <li><img src="images/good-stuff/shows/beef.jpg" alt="" loading="lazy"><span>BEEF</span></li>
+        <li><img src="images/good-stuff/shows/thebear.jpg" alt="" loading="lazy"><span>The Bear</span></li>
+        <li><img src="images/good-stuff/shows/theboys.jpg" alt="" loading="lazy"><span>The Boys</span></li>
+        <li><img src="images/good-stuff/shows/arcane.jpg" alt="" loading="lazy"><span>Arcane</span></li>
+        <li><img src="images/good-stuff/shows/bigbangtheory.jpg" alt="" loading="lazy"><span>The Big Bang Theory</span></li>
+        <li><img src="images/good-stuff/shows/bettercallsaul.jpg" alt="" loading="lazy"><span>Better Call Saul</span></li>
+        <li><img src="images/good-stuff/shows/vinlandsaga.jpg" alt="" loading="lazy"><span>Vinland Saga</span></li>
+        <li><img src="images/good-stuff/shows/strangerthings.jpg" alt="" loading="lazy"><span>Stranger Things</span></li>
+      </ul>
+    </section>
+
+    <!-- ---------- eats ---------- -->
+    <section>
+      <h2 class="gs-head">Eats</h2>
+      <ul class="eats">
+        <li>The Wheel Barrel <span>Topeka, KS</span></li>
+        <li>San Dong Noodle House <span>Houston, TX</span></li>
+        <li>Aga's <span>Houston, TX</span></li>
+        <li>Vesuvio <span>Carmel, CA</span></li>
+        <li>Old Fisherman's Grotto <span>Monterey, CA</span></li>
+        <li>L.A. Burdick Chocolates <span>Boston, MA</span></li>
+        <li>The Place 2 Be <span>Hartford, CT</span></li>
+        <li>Cotto e Crudo Enoteca <span>Houston, TX</span></li>
+        <li>Croissante <span>Santa Clara, CA</span></li>
+        <li>Un Bien <span>Seattle, WA</span></li>
+        <li>Nancy's Hustle <span>Houston, TX</span></li>
+        <li>Akaoni <span>Carmel, CA</span></li>
+        <li>Duc Huong Sandwiches <span>San Jose, CA</span></li>
+      </ul>
+    </section>
+
   </main>
 </div>
 <script src="assets/nav.js"></script>
+<script>
+  // Music: switch between the songs and albums lists
+  (function () {
+    const tabs = [...document.querySelectorAll('.gs-toggle [role="tab"]')];
+    function pick(tab) {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+    tabs.forEach((t, k) => {
+      t.addEventListener("click", () => pick(t));
+      t.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        const n = tabs[(k + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+        pick(n); n.focus();
+      });
+    });
+  })();
+</script>
 </body>
 </html>
