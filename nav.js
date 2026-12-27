@@ -6,7 +6,7 @@ const NAV = [
   { label: "tidbits", href: "tidbits.html" },
   { label: "buildings", href: "buildings.html" },
   { label: "good stuff", href: "good-stuff.html" },
-  { label: "say hi", href: "contact.html" },
+  { label: "say hi", href: "#say-hi", popup: true }, // opens a small pop-up instead of a page
 ];
 
 // While pages are being built, every link to a page on this site (nav and
@@ -43,7 +43,7 @@ const SOCIALS = [
     nav.innerHTML =
       `<div class="nav-item">[<a class="home-link" href="index.html" aria-label="Home">${HOME}</a>]</div>` +
       NAV.map(
-        (l) => `<div class="nav-item">[<a class="obi-link" href="${l.href}">${l.label}</a>]</div>`
+        (l) => `<div class="nav-item">[<a class="obi-link" href="${l.href}"${l.popup ? ' data-say-hi aria-haspopup="dialog"' : ""}>${l.label}</a>]</div>`
       ).join("") +
       `<div class="socials">${SOCIALS.map(
         (s) => `<a href="${s.href}" target="_blank" rel="noopener noreferrer" aria-label="${s.label}">${s.svg}</a>`
@@ -52,6 +52,39 @@ const SOCIALS = [
     const h1 = document.querySelector("main h1");
     if (h1) h1.after(nav);
   }
+
+  // Say hi: a small pop-up over the current page
+  let hi = null;
+  function openHi(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!hi) {
+      hi = document.createElement("dialog");
+      hi.className = "say-hi";
+      hi.setAttribute("aria-labelledby", "say-hi-title");
+      hi.innerHTML =
+        '<button class="say-hi-close" type="button" aria-label="Close">&times;</button>' +
+        '<p id="say-hi-title" tabindex="-1" autofocus>Reach out at [myfirstname].h.katzman@gmail.com</p>';
+      document.body.append(hi);
+      hi.querySelector(".say-hi-close").onclick = () => hi.close();
+      // no backdrop: the page stays as it is; click anywhere else or press Esc to close
+      document.addEventListener("click", (ev) => { if (hi.open && !hi.contains(ev.target)) hi.close(); });
+      document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && hi.open) hi.close(); });
+    }
+    if (hi.open) { hi.close(); return; }
+    // sit just under the say hi link, lined up with the right-hand side
+    const link = document.querySelector("[data-say-hi]");
+    const r = link.getBoundingClientRect();
+    hi.style.top = r.bottom + window.scrollY + 10 + "px";
+    const vw = document.documentElement.clientWidth;
+    hi.style.left = "auto";
+    hi.style.right = Math.max(16, vw - r.right - 4) + "px";
+    hi.show();
+    // on narrow screens, keep it on screen instead of running off the left edge
+    if (hi.getBoundingClientRect().left < 16) { hi.style.left = "16px"; hi.style.right = "16px"; }
+  }
+  document.querySelectorAll("[data-say-hi]").forEach((a) => a.addEventListener("click", openHi));
+  if (location.hash === "#say-hi") openHi(new Event("x"));
 
   if (UNDER_CONSTRUCTION) {
     document.querySelectorAll('a[href$=".html"]').forEach((a) => {

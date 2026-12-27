@@ -221,3 +221,30 @@ ul.plain { margin: .75rem 0 0 1.25rem; padding-left: .75rem; list-style: disc; f
 
 
 @media (max-width: 480px) { h1 { font-size: 2.4rem; } }
+
+/* ---------- say hi pop-up ---------- */
+.say-hi {
+  position: absolute; inset: auto; margin: 0; z-index: 20;
+  width: fit-content; max-width: calc(100vw - 2rem);
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--faint);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  box-shadow: 0 8px 28px rgb(0 0 0 / .1);
+}
+.say-hi h2 { margin: 0 0 .5rem; font-weight: 500; font-size: 1.6rem; line-height: 1.1; }
+.say-hi p { margin: 0; padding-right: 1.5rem; }
+.say-hi .say-hi-email { margin: 0; padding-left: .8rem; border-left: 2px solid var(--accent); }
+.say-hi-close {
+  position: absolute; top: .4rem; right: .6rem;
+  border: 0; background: none; color: var(--muted);
+  font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; padding: .2rem .4rem;
+}
+.say-hi-close:hover { color: var(--accent); }
+.say-hi[open] { animation: say-hi-in .18s ease-out; }
+@keyframes say-hi-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .say-hi[open] { animation: none; } }
+.say-hi p:focus { outline: none; }
+.say-hi-close:focus-visible { outline: 1px solid var(--muted); outline-offset: 2px; }
