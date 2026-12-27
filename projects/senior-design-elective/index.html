@@ -384,10 +384,28 @@ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i)
         if(w<1&&h<3.5)continue;                                                 // short thin slivers beside frames (tall narrow ones are slot windows)
         const ac=amin+(i0+i1)/2*STEP,isDoor=DOOR_SPOTS.some(([dd,sd,a,f])=>dd===D&&sd===side&&Math.abs(ac-a)<1.6&&Math.abs(y0-f)<1.6);
         if(isDoor){const c=side*pl+side*.12,lo2=Math.min(c,c+side*(w+.9)),hi2=Math.max(c,c+side*(w+.9)),mn=[0,y0-.4,0],mx=[0,top+.3+j1*STEP+1.1,0];mn[D]=lo2;mx[D]=hi2;mn[A]=amin+i0*STEP-1.2;mx[A]=amin+i1*STEP+1.2;DOORS.push([mn,mx]);continue}   // doorways on either floor: the model has its own door leaves, so leave them open
-        for(let i=Math.max(0,i0-1);i<=Math.min(nA-1,i1+1);i++)for(let j=j0;j<=j1;j++){const c=i*nY+j;if(dep(c)>pl-.05)panes.push({D,A,a:amin+i*STEP,y:top+.3+j*STEP,depth:side*(pl+.22)})}}}}
+        // grow the rectangle out to the real frame: the scan can miss rows or columns at the edges of an opening, or split one opening in two
+        {const deep=c=>dep(c)>pl+.3,col=i=>{let n=0,k=0;for(let j=j0;j<=j1;j++){n++;if(deep(i*nY+j))k++}return k>=n*.6},row=j=>{let n=0,k=0;for(let i=i0;i<=i1;i++){n++;if(deep(i*nY+j))k++}return k>=n*.6};
+          for(let g=0,more=true;more&&g<20;g++){more=false;
+            if(i0>0&&col(i0-1)){i0--;more=true}if(i1<nA-1&&col(i1+1)){i1++;more=true}
+            if(j0>0&&row(j0-1)){j0--;more=true}if(j1<nY-1&&row(j1+1)){j1++;more=true}}}
+        // one pane per opening, sized to it: tuck its edge under the frame only on sides that actually have frame (not at a corner or roof edge, where it would show)
+        const framed=(di,dj)=>{let n=0,ok=0;
+          if(di){const ii=di<0?i0-1:i1+1;if(ii<0||ii>=nA)return false;for(let j=j0;j<=j1;j++){n++;if(Math.abs(dep(ii*nY+j)-pl)<.35)ok++}}
+          else{const jj=dj<0?j0-1:j1+1;if(jj<0||jj>=nY)return false;for(let i=i0;i<=i1;i++){n++;if(Math.abs(dep(i*nY+jj)-pl)<.35)ok++}}
+          return ok>=n*.6};
+        const IN=.56,OUT=.08;
+        const pane={D,A,side,a0:amin+i0*STEP-(framed(-1,0)?IN:OUT),a1:amin+i1*STEP+(framed(1,0)?IN:OUT),y0:top+.3+j0*STEP-(framed(0,-1)?IN:OUT),y1:top+.3+j1*STEP+(framed(0,1)?IN:OUT),depth:side*(pl+.22)};
+        // the model's own stair is replaced by solid stone in scenery: gaps between its leaning steps aren't windows
+        {const x0=D===2?pane.a0:pane.depth,x1=D===2?pane.a1:pane.depth,z0=D===0?pane.a0:pane.depth,z1=D===0?pane.a1:pane.depth;
+          if(x1>SX0-.5&&x0<SX1+.5&&z1>SZ0-1&&z0<SZ1+1&&pane.y0<.3)continue}
+        // two pieces of the same window grow to the same rectangle: keep one
+        const ov=(a,b)=>Math.max(0,Math.min(a.a1,b.a1)-Math.max(a.a0,b.a0))*Math.max(0,Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0)),ar=q=>(q.a1-q.a0)*(q.y1-q.y0);
+        const dup=panes.find(q=>q.D===D&&q.side===side&&Math.abs(q.depth-pane.depth)<.6&&ov(q,pane)>.6*Math.min(ar(q),ar(pane)));
+        if(dup){dup.a0=Math.min(dup.a0,pane.a0);dup.a1=Math.max(dup.a1,pane.a1);dup.y0=Math.min(dup.y0,pane.y0);dup.y1=Math.max(dup.y1,pane.y1)}else panes.push(pane)}}}
   DOORS.slice(0,8).forEach(([mn,mx],i)=>{uDMin.value[i].set(...mn);uDMax.value[i].set(...mx)});window.__DOORS=DOORS.length;
   const quad=(arr,D,A,a0,a1,y0,y1,d)=>{const pt=(a,y)=>{const v=[0,y,0];v[A]=a;v[D]=d;return v};const q=[pt(a0,y0),pt(a1,y0),pt(a1,y1),pt(a0,y0),pt(a1,y1),pt(a0,y1)];for(const v of q)arr.push(...v)};
-  const gp=[],HS=STEP/2+.2;for(const q of panes)quad(gp,q.D,q.A,q.a-HS,q.a+HS,q.y-HS,q.y+HS,q.depth);
+  const gp=[];for(const q of panes)quad(gp,q.D,q.A,q.a0,q.a1,q.y0,q.y1,q.depth);
   const glassGeo=new T.BufferGeometry();glassGeo.setAttribute('position',new T.Float32BufferAttribute(gp,3));glassGeo.computeVertexNormals();
   const glass=new T.Mesh(glassGeo,new T.MeshPhongMaterial({color:'#8fb4c7',specular:'#ffffff',shininess:120,transparent:true,opacity:0,side:T.DoubleSide,depthWrite:false}));
   glass.renderOrder=2;group.add(glass);
@@ -451,7 +469,7 @@ function applyScenery(){
   const c=seg(k,.7,1),u=1-(1-c)*(1-c);scn.car.visible=c>0;scn.car.position.copy(scn.carCurve.getPointAt(u));
   {const tg2=scn.carCurve.getTangentAt(Math.min(u,.999));scn.car.rotation.y=Math.atan2(-tg2.z,tg2.x)}
   const realOn=k>=.3;S.traverse(o=>{if(o.userData.part)o.material=realOn?scn.real[o.userData.part]:mats[look=='photo'?'photo':'studio']});
-  scn.glass.material.opacity=.42*seg(k,.3,.55);scn.glass.visible=k>=.3;scn.doors.visible=k>=.3;scn.stone.visible=k>=.3;scn.fence.visible=k>=.3;scn.concrete.visible=k>=.3;scn.treads.visible=k>=.3;scn.house.geometry=k>=.3?scn.houseReal:scn.houseGeo;
+  scn.glass.material.opacity=.52*seg(k,.3,.55);scn.glass.visible=k>=.3;scn.doors.visible=k>=.3;scn.stone.visible=k>=.3;scn.fence.visible=k>=.3;scn.concrete.visible=k>=.3;scn.treads.visible=k>=.3;scn.house.geometry=k>=.3?scn.houseReal:scn.houseGeo;
   floor.material.opacity=(look=='photo'?0:SHADOW)*(1-seg(k,0,.3));dirty=true}
 
 // keep the camera above the hillside wherever it goes
