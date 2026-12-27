@@ -4,7 +4,7 @@ const ROOT = new URL("..", document.currentScript.src).href;
 const NAV = [
   // label (shown in caps inside [ ]) and page
   { label: "projects", href: "projects.html" },
-  { label: "tangents", href: "tangents.html" },
+  { label: "writing", href: "writing.html" },
   { label: "good stuff", href: "good-stuff.html" },
   { label: "say hi", href: "#say-hi", popup: true }, // reveals the email address right under the link
 ];
@@ -13,7 +13,7 @@ const NAV = [
 // in-text links) goes to under-construction.html instead. Set to false when
 // the real pages are ready, or list finished pages in READY to let them through.
 const UNDER_CONSTRUCTION = true;
-const READY = ["index.html", "projects.html", "good-stuff.html", "projects/daily-due/index.html", "projects/senior-design-elective/index.html", "tangents.html", "tangents/pnns/index.html"];
+const READY = ["index.html", "projects.html", "good-stuff.html", "projects/daily-due/index.html", "projects/senior-design-elective/index.html", "writing.html", "writing/pnns/index.html"];
 
 const SOCIALS = [
   {

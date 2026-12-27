@@ -167,13 +167,13 @@ ul.plain { margin: .75rem 0 0 1.25rem; padding-left: .75rem; list-style: disc; f
   .photo figcaption { font-size: 1.1rem; color: var(--fg); margin-top: 1rem; }
   /* pages without the big photo use the space on the left */
   .no-photo .page { padding-left: 3rem; }
-  /* projects + tangents: the column grows with the window (the nav keeps its 200px on the right) */
+  /* projects + writing: the column grows with the window (the nav keeps its 200px on the right) */
   .no-photo main { max-width: clamp(36rem, 72vw, 66rem); }
   /* articles: centered, with equal room on both sides for the nav */
   .article .page { align-items: center; padding: 0 220px; }
 }
 
-/* ---------- tangents ---------- */
+/* ---------- writing ---------- */
 .year h2 { font-size: 1.5rem; font-weight: 700; margin: 2.5rem 0 .75rem; }
 .year:first-of-type h2 { margin-top: .5rem; }
 .post-list { list-style: none; margin: 0; padding: 0; font-size: 1.2rem; }
