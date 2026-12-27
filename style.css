@@ -119,7 +119,20 @@ main {
 h1 { font-size: 3rem; line-height: 1.1; font-weight: 400; margin: 3rem 0 2.5rem; }
 h2.lede { font-size: 22px; font-weight: 400; margin: 0 0 1.75rem; }
 h2.section { font-size: 1.25rem; font-weight: 700; margin: 6rem 0 0; }
-.project-card + h2.section { margin-top: 7rem; }
+/* cards side by side, titles and descriptions on shared rows */
+.project-grid { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 2.75rem; }
+.project-grid .project-card { display: grid; grid-row: span 2; grid-template-rows: subgrid; margin-top: 1rem; max-width: 27rem; }
+.project-grid .pc-row { align-self: end; }
+@media (max-width: 1080px) {
+  .project-grid { display: flex; flex-direction: column; gap: 3rem; }
+  .project-grid .project-card { display: block; }
+}
+@media (max-width: 480px) { .project-thumb { max-width: 36vw; } }
+/* the house tucks in over the end of its title */
+#house-model .project-thumb { position: relative; margin-left: -4.75rem; width: 260px; }
+@media (max-width: 480px) { #house-model .project-thumb { margin-left: -2.5rem; max-width: 42vw; } }
+.project-grid + h2.section { margin-top: 7rem; }
+.project-thumb { display: block; flex: none; width: 215px; max-width: 48vw; height: auto; }
 h3 { font-size: 1.25rem; font-weight: 400; margin: 3rem 0 .25rem; }
 .sub { color: var(--muted); font-size: 1rem; margin: 0 0 .5rem; }
 p, .prose { font-size: 1.125rem; }
@@ -155,7 +168,7 @@ ul.plain { margin: .75rem 0 0 1.25rem; padding-left: .75rem; list-style: disc; f
   /* pages without the big photo use the space on the left */
   .no-photo .page { padding-left: 3rem; }
   /* projects + tangents: the column grows with the window (the nav keeps its 200px on the right) */
-  .no-photo main { max-width: clamp(36rem, 58vw, 60rem); }
+  .no-photo main { max-width: clamp(36rem, 72vw, 66rem); }
   /* articles: centered, with equal room on both sides for the nav */
   .article .page { align-items: center; padding: 0 220px; }
 }
@@ -191,7 +204,7 @@ ul.plain { margin: .75rem 0 0 1.25rem; padding-left: .75rem; list-style: disc; f
 .paper-entry .authors { margin: 0 0 .65rem; font-size: .88rem; line-height: 1.45; color: var(--muted); }
 .paper-entry .authors strong { color: var(--fg); font-weight: 600; white-space: nowrap; }
 .paper-entry .venue { white-space: nowrap; }
-.paper-entry .contrib { margin: 0; padding: .6rem .9rem; border-left: 2px solid var(--accent); font-size: .92rem; background: color-mix(in srgb, var(--faint) 15%, var(--bg)); }
+.paper-entry .contrib { margin: 0; padding: .6rem .9rem; border-left: 2px solid var(--accent); font-size: .92rem; }
 .paper-entry .contrib span { font-weight: 600; }
 
 /* ---------- projects ---------- */
