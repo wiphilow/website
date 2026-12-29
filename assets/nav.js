@@ -13,7 +13,7 @@ const NAV = [
 // in-text links) goes to under-construction.html instead. Set to false when
 // the real pages are ready, or list finished pages in READY to let them through.
 const UNDER_CONSTRUCTION = true;
-const READY = ["index.html", "projects.html", "good-stuff.html", "projects/daily-due/index.html", "projects/senior-design-elective/index.html", "writing.html", "writing/pnns/index.html"];
+const READY = ["index.html", "projects.html", "good-stuff.html", "projects/daily-due/index.html", "projects/senior-design-elective/index.html", "writing.html", "writing/pnns/index.html", "writing/animal-consciousness/index.html"];
 
 const SOCIALS = [
   {
